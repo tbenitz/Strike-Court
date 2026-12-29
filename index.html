@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#040c20" />
+    <title>Strike Court</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" as="image" href="./cover.webp" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./vendor/title.woff2" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="court" hidden aria-label="Strike Court 3D match"></canvas>
+    <section id="home">
+      <header>
+        <img src="./mark.svg" alt="Strike Court" class="logo" />
+        <nav>
+          <button class="active" data-go="home">Play</button><button data-go="locker">Locker</button
+          ><button data-go="records">Records</button><button data-go="help">How to play</button>
+        </nav>
+        <div class="utilities">
+          <button data-go="mute" class="icon" aria-label="Mute sound" title="Sound"></button
+          ><button
+            data-go="settings"
+            class="icon"
+            data-icon="gear"
+            aria-label="Settings"
+            title="Settings"
+          ></button>
+        </div>
+      </header>
+      <main>
+        <div class="hero">
+          <h1>STRIKE<span>COURT</span></h1>
+          <div class="modeBar">
+            <button data-go="modes" class="eyebrow" title="Browse all modes">
+              <i data-icon="grid"></i>Game mode<i data-icon="down"></i>
+            </button>
+            <div class="line"></div>
+            <span id="counter"></span>
+          </div>
+          <div class="mode">
+            <button id="modeName" data-go="modes">Rally Bowling</button>
+            <div>
+              <button data-go="prev" class="icon" aria-label="Previous mode" data-icon="left"></button
+              ><button data-go="next" class="icon" aria-label="Next mode" data-icon="right"></button>
+            </div>
+          </div>
+          <p id="modeDesc"></p>
+          <div class="actions">
+            <button class="primary" data-go="start">
+              <i data-icon="play"></i><span id="startText">Play match</span></button
+            ><button data-go="setup"><i data-icon="tune"></i>Match setup</button>
+          </div>
+        </div>
+      </main>
+      <footer id="homeFoot"></footer>
+    </section>
+    <section id="hud" hidden>
+      <div id="board"></div>
+      <div id="radar" hidden>
+        <span class="label">Target</span>
+        <div id="rack"></div>
+        <i id="cross"></i>
+      </div>
+      <button class="icon" id="pause" data-go="pause" aria-label="Pause" data-icon="pause"></button>
+      <div id="objective"></div>
+      <div id="message"></div>
+      <div id="aim"></div>
+      <div id="playerPanel"></div>
+      <div id="hint"></div>
+      <div id="shotPanel"></div>
+      <div id="scorecard" hidden></div>
+    </section>
+    <section id="replay" hidden>
+      <b id="replayTag">Instant replay</b>
+      <div id="film">
+        <input type="range" id="seek" min="0" step="1" value="0" aria-label="Replay frame" />
+        <div class="actions">
+          <button data-go="backframe" data-icon="backframe" aria-label="Previous frame"></button
+          ><button data-go="toggleFilm" aria-label="Play or pause"></button
+          ><button data-go="frame" data-icon="frame" aria-label="Next frame"></button
+          ><button data-go="speed" id="playRate"></button><button data-go="view" id="viewName"></button
+          ><button data-go="trace">Path</button
+          ><button data-go="snap" data-icon="camera" aria-label="Capture image" title="Capture image"></button
+          ><button data-go="record" id="record">Record</button
+          ><button class="primary" data-go="closeFilm">Continue</button>
+        </div>
+      </div>
+    </section>
+    <div id="sheet" hidden><section id="panel" role="dialog" aria-modal="true"></section></div>
+    <div id="toast" role="status"></div>
+    <div id="loading">Preparing the court…</div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
